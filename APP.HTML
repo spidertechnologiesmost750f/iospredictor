@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iOS Aviator Predictor | Secure Portal</title>
+    <style>
+        :root {
+            --primary: #007AFF;
+            --dark: #0a0a0c;
+            --card-bg: #1c1c1e;
+            --text-main: #ffffff;
+            --text-dim: #8e8e93;
+            --danger: #ff453a;
+            --success: #32d74b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--dark);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            max-width: 420px;
+            width: 90%;
+            border: 1px solid #3a3a3c;
+            position: relative;
+        }
+
+        .marquee-container {
+            background: rgba(255, 69, 58, 0.1);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 10px 0;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 69, 58, 0.2);
+        }
+
+        .scrolling-text {
+            display: inline-block;
+            color: var(--danger);
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            animation: scroll-left 15s linear infinite;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .status-dot {
+            height: 8px;
+            width: 8px;
+            background-color: var(--success);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        h1 { font-size: 24px; margin: 10px 0 5px 0; letter-spacing: -0.5px; }
+        .version { color: var(--text-dim); font-size: 13px; margin-bottom: 30px; font-family: monospace; }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 16px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .btn:hover { background-color: #005ecb; }
+
+        #loader { display: none; margin: 25px 0; }
+        .spinner {
+            width: 35px; height: 35px;
+            border: 3px solid rgba(255,255,255,0.05);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 15px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #activation-area {
+            display: none;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #3a3a3c;
+        }
+
+        .payment-box {
+            background: #000;
+            border: 1px solid #3a3a3c;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .binance-id {
+            display: block;
+            background: #1c1c1e;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            color: var(--success);
+            text-align: center;
+            margin: 15px 0;
+            font-size: 18px;
+            border: 1px solid #3a3a3c;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #000;
+            border: 1px solid #3a3a3c;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #48484a;
+            font-size: 10px;
+            text-align: center;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="marquee-container">
+        <span class="scrolling-text">ALERT: IOS AVIATOR PREDICTOR v2.4.0 ACCESS GRANTED — ENCRYPTION ACTIVE — RESTRICTED DOWNLOAD</span>
+    </div>
+
+    <div><span class="status-dot"></span> <span style="font-size: 12px; color: var(--text-dim); text-transform: uppercase;">Private Node: Active</span></div>
+    <h1>iOS Aviator Predictor</h1>
+    <div class="version">Build_ID: 4487-SECURE</div>
+    
+    <button class="btn" id="dl-btn" onclick="startSequence()">Access Secure Download</button>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <p style="font-size: 12px; color: var(--text-dim)">Initializing End-to-End Encryption...</p>
+    </div>
+
+    <div id="activation-area">
+        <p id="instruction" style="font-size: 14px; color: var(--text-dim);">Identity confirmation required.<br>Please enter your private License Key:</p>
+        <input type="text" id="license-key" placeholder="XXXX-XXXX-XXXX-XXXX">
+        <button class="btn" style="background: var(--success);" id="action-btn" onclick="checkKey()">Decrypt Key</button>
+
+        <div id="payment-info" style="display:none;">
+            <div class="payment-box">
+                <p id="fee-text" style="color: var(--danger); font-weight: bold; font-size: 16px; margin: 0 0 15px 0; text-align: center;"></p>
+                <p style="font-size: 13px; margin-bottom: 10px;">To release the application package, pay the server maintenance fee to the Binance ID below:</p>
+                <span class="binance-id">448703432</span>
+                <p style="font-size: 12px; color: var(--text-dim);">Once paid, email your <b>Full Name</b> and <b>Binance Screenshot</b> to:</p>
+                <p style="text-align: center; color: var(--primary); font-weight: bold;">paymentvpn60@gmail.com</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 PRIVACY LAYER TECHNOLOGY<br>
+    UNAUTHORIZED DUPLICATION IS STRICTLY PROHIBITED<br>
+    SERVER LOC: [ENCRYPTED]
+</footer>
+
+<script>
+    let currentPlan = "";
+
+    function startSequence() {
+        document.getElementById('dl-btn').style.display = 'none';
+        document.getElementById('loader').style.display = 'block';
+        
+        setTimeout(() => {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('activation-area').style.display = 'block';
+        }, 1500);
+    }
+
+    function checkKey() {
+        const key = document.getElementById('license-key').value.trim();
+        
+        if (key === "ABCD-1234-EFGH-5678") {
+            currentPlan = "3 Months Access";
+            handleSuccess();
+        } else if (key === "TPUS-1234-TEST-ABCD") {
+            currentPlan = "6 Months Access";
+            handleSuccess();
+        } else {
+            alert("CRITICAL ERROR: Invalid Key detected. Access Logged.");
+        }
+    }
+
+    function handleSuccess() {
+        document.getElementById('instruction').innerHTML = `<span style="color:var(--success); font-weight:bold;">ACCESS GRANTED: ${currentPlan}</span><br>Click finalize to unlock the iOS Aviator Predictor.`;
+        document.getElementById('license-key').style.display = 'none';
+        const btn = document.getElementById('action-btn');
+        btn.innerText = "Finalize Activation";
+        btn.onclick = showPayment;
+    }
+
+    function showPayment() {
+        const fee = (currentPlan.includes("3")) ? "$15" : "$25";
+        alert("SECURITY NOTICE: Activation fee required to complete the Predictor handshake.");
+        
+        document.getElementById('instruction').style.display = 'none';
+        document.getElementById('fee-text').innerText = "REQUIRED FEE: " + fee;
+        document.getElementById('payment-info').style.display = 'block';
+        document.getElementById('action-btn').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
